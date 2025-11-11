@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SCT Unit-04</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+      color: #333;
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+    header {
+      background-color: #0077cc;
+      color: #fff;
+      padding: 1rem 0.6rem;
+      text-align: center;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 1.6rem auto;
+      padding: 1rem;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+      page-break-after: always;
+    }
+    h2 { color: #0077cc; margin: 1.2rem 0 0.8rem; font-size: 1.25rem; }
+    pre { background:#f4f4f4; padding:10px; border-radius:6px; overflow-x:auto; font-family:inherit; }
+    img { display:block; max-width:80%; height:auto; margin:1rem auto; border-radius:6px; }
+    ul, ol { margin: 0.4rem 0 1rem 0; padding-left: 18px; }
+    ul.nested { list-style: circle outside; padding-left: 16px; margin-top: 0.25rem; }
+    ul.shallow { list-style: square outside; padding-left: 14px; margin-top: 0.2rem; }
+    ol.roman { list-style-type: lower-roman; padding-left: 18px; }
+    ol.alpha { list-style-type: lower-alpha; padding-left: 18px; }
+    li { margin-bottom: 0.35rem; }
+    @media (max-width:768px) {
+      body { font-size: 0.95rem; }
+      header { font-size:1.15rem; padding:0.8rem 0.5rem; }
+      .container { padding:0.9rem; margin:1rem; }
+      h2 { font-size:1.08rem; margin-top:1rem; }
+      ul, ol { padding-left:10px; margin-left:0; }
+      ul.nested, ol.roman, ol.alpha { padding-left:10px; }
+      img { max-width:100%; }
+    }
+    @media print { .container { page-break-after: always; } }
+    a:focus, button:focus, input:focus { outline: 3px solid rgba(0,119,204,0.35); outline-offset: 2px; }
+    /* reduce over-indentation for nested lists */
+    ul ul, ol ul, ul ol { margin-left: 0.7rem !important; padding-left: 0.7rem !important; }
+    @media (max-width:480px) { ul ul, ol ul, ul ol { margin-left: 0.5rem !important; padding-left: 0.6rem !important; } }
+     img {
+  display: block;
+  max-width: 55%;       /* smaller width on laptop */
+  height: auto;         /* keep proportions natural */
+  max-height: 280px;    /* limit vertical height */
+  object-fit: contain;  /* ensures full image fits */
+  margin: 1rem auto;
+  border-radius: 6px;
+}
+#lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7); /* blurred/dark background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+
+#lightbox.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+#lightbox img {
+  max-width: 80%;
+  max-height: 80%;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.3);
+  transform: scale(0.8);
+  transition: transform 0.3s ease;
+}
+
+#lightbox.active img {
+  transform: scale(1);  /* zoom in effect */
+  cursor: zoom-out;
+}
+/* Tip message styling */
+#image-tip {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 119, 204, 0.95);
+  color: #fff;
+  padding: 0.8rem 1.2rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease;
+}
+
+#image-tip.show {
+  opacity: 1;
+  visibility: visible;
+}
+ img:hover {
+  transform: scale(1.05);
+}
+
+  </style>
+</head>
+
+<body>
+
+  <header>SCT Unit-04</header>
+  <div id="image-tip">💡 Click on any image for better visualizing!</div>
+          </div>
+  <div id="lightbox">
+  <img id="lightbox-img" src="" alt="Enlarged image">
+</div>
+  <div class="container">
+    <h2>1)Java Assertions:</h2>
+    <ul>
+      <li>Java Assertion checks the condition to identify logical errors and bugs in the code</li>
+      <li>Syntax:
+        <ul class="nested">
+          <li>assert condition : errorMessage;</li>
+        </ul>
+      </li>
+      <li>If the condition fails errorMessage is displayed on the screen</li>
+      <li>Example:
+        <pre>
+public class A {
+  public static void main(String[] args) {
+    int age = 15;
+    assert age &gt;= 18 : "Not eligible to vote";
+    System.out.println("You can vote!");
+  }
+}
+        </pre>
+      </li>
+      <li>Output:
+        <ul class="shallow">
+          <li>Not eligible to vote</li>
+        </ul>
+      </li>
+      <li>In the above code, there is an assertion error, and it displays the error message</li>
+    </ul>
+  </div>
+
+  <header>SCT Unit-04</header>
+  <div class="container">
+    <h2>2)Serialization and Externalization</h2>
+    <ul>
+      <li>Serialization:
+        <ul class="nested">
+          <li>It converts an object into a byte stream automatically</li>
+          <li>It implements Serializable</li>
+          <li>Syntax:
+            <pre>
+class A implements Serializable {
+  int a;
+  float b;
+  String c;
+}
+            </pre>
+          </li>
+          <li>It does not require any methods</li>
+          <li>out.writeObject(a)</li>
+          <li>in.readObject()</li>
+          <li>Serialization is slower for larger data</li>
+        </ul>
+      </li>
+
+      <li>Externalization:
+        <ul class="nested">
+          <li>It converts an object into a byte stream manually</li>
+          <li>It implements Externalizable</li>
+          <li>Syntax:
+            <pre>
+class A implements Externalizable {
+  int a;
+  float b;
+  String c;
+}
+            </pre>
+          </li>
+          <li>It requires writeExternal() and readExternal() methods</li>
+          <li>Externalization is faster for larger data</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <header>SCT Unit-04</header>
+  <div class="container">
+    <h2>3)Serialization and Deserialization</h2>
+    <ul>
+      <img src="WhatsApp Image 2025-11-11 at 23.59.47_f3c80dec.jpg"/>
+      <li>Serialization:
+        <ul class="nested">
+          <li>The process of converting from an object into a stream of bytes is called as Serialization</li>
+          <li>It is done by using ObjectOutputStream</li>
+        </ul>
+      </li>
+      <li>Deserialization:
+        <ul class="nested">
+          <li>The process of converting from a stream of bytes into Objects is called as Deserialization</li>
+          <li>It is done by using ObjectInputStream</li>
+        </ul>
+      </li>
+      <li>Syntax:
+        <pre>
+class A implements Serializable {
+  int a;
+  float b;
+  String c;
+}
+        </pre>
+      </li>
+    </ul>
+  </div>
+
+  <header>SCT Unit-04</header>
+  <div class="container">
+    <h2>4)Denial of Service (DoS) in Secure Coding</h2>
+    <ul>
+      <li>DoS stands for Denial of Service</li>
+      <li>In a Denial of Service Attack, Darth disrupts the server and prevents services to the server</li>
+      <li>Java Applications run on the web server</li>
+      <li>The Application should check the DoS configuration files before serving the request</li>
+      <li>DoS configuration files contain the list of blocked clients and subnets</li>
+      <li>Example:
+        <pre>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;DoS&gt;
+  &lt;blacklist&gt;
+    &lt;client&gt;0.0.0.1&lt;/client&gt;
+    &lt;subnet&gt;0.0.0.2/16&lt;/subnet&gt;
+  &lt;/blacklist&gt;
+  &lt;whitelist&gt;
+    &lt;client&gt;0.0.0.3&lt;/client&gt;
+    &lt;subnet&gt;0.0.0.4/16&lt;/subnet&gt;
+  &lt;/whitelist&gt;
+&lt;/DoS&gt;
+        </pre>
+      </li>
+      <li>&lt;blacklist&gt; tag defines the blocked clients and subnets from the application</li>
+      <li>&lt;whitelist&gt; tag defines the trusted clients and subnets from the application</li>
+      <li>Steps to prevent DoS attack:
+        <ol class="roman">
+          <li>Blacklisting:
+            <ul class="nested">
+              <li>Blocks the malicious clients and subnets</li>
+            </ul>
+          </li>
+          <li>Whitelisting:
+            <ul class="nested">
+              <li>Allow only trusted Clients and subnets</li>
+            </ul>
+          </li>
+          <li>Input Validation:
+            <ul class="nested">
+              <li>Program receives the data from various sources</li>
+              <li>If input data isn't validated properly, then it leads to a system crash</li>
+              <li>Proper Input Validation is the first line of defense</li>
+            </ul>
+          </li>
+          <li>Timeout:
+            <ul class="nested">
+              <li>Set a timeout to avoid delays</li>
+              <li>Example: a = request.get(url, timeout=5)</li>
+            </ul>
+          </li>
+          <li>Rate Limiting:
+            <ul class="nested">
+              <li>Limit requests to protect your system</li>
+              <li>Example: import time; time.sleep(1)</li>
+            </ul>
+          </li>
+        </ol>
+      </li>
+    </ul>
+  </div>
+
+  <header>SCT Unit-04</header>
+  <div class="container">
+    <h2>5)Software risks in C/C++:</h2>
+    <ul>
+      <li>Improper Input Validation:
+        <ul class="nested">
+          <li>Program receives data from various sources</li>
+          <li>If it's not validated properly, it can cause a system crash</li>
+          <li>Proper Input Validation is the first line of defence</li>
+        </ul>
+      </li>
+      <li>Unsafe Coding:
+        <ul class="nested">
+          <li>If input isn't validated properly, unsafe coding can cause a major security vulnerability</li>
+          <li>Developers use defensive coding to prevent security vulnerabilities</li>
+        </ul>
+      </li>
+      <li>Improper Exception Handling:
+        <ul class="nested">
+          <li>Even with defence coding, run-time errors may occur</li>
+          <li>Improper Exception Handling reveals the Sensitive Information</li>
+        </ul>
+      </li>
+      <li>Usability Issues:
+        <ul class="nested">
+          <li>Poor usability leads to an increase in security risks</li>
+        </ul>
+      </li>
+      <li>Poor Performance:
+        <ul class="nested">
+          <li>Inefficient code can degrade the performance</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <header>SCT Unit-04</header>
+  <div class="container">
+    <h2>6)Defensive Coding Methods in C++</h2>
+    <ul>
+      <li>Defensive coding is also called as secure coding</li>
+      <li>Defensive coding in C++ is writing code that handles unexpected inputs and errors</li>
+      <li>Input Validation:
+        <ul class="nested">
+          <li>Program receives the data from various sources</li>
+          <li>If input data isn't validated properly, then it leads to a system crash</li>
+          <li>Proper Input Validation is the first line of defense</li>
+        </ul>
+      </li>
+      <li>Exception Handling:
+        <ul class="nested">
+          <li>Improper Exception Handling reveals sensitive information like file path, Database Names, etc...</li>
+          <li>Proper Exception Handling prevents Information Leakage</li>
+        </ul>
+      </li>
+      <li>Use Assertions:
+        <ul class="nested">
+          <li>Assertion checks the condition to identify logical errors and bugs in the code</li>
+          <li>Syntax: assert condition : errorMessage;</li>
+        </ul>
+      </li>
+      <li>Example:
+        <pre>
+#include &lt;iostream&gt;
+int main() {
+  int a = 0;
+  std::cout &lt;&lt; "Enter number: ";
+  std::cin &gt;&gt; a;
+  if (!a) {
+    std::cout &lt;&lt; "Invalid input";
+    return 1;
+  }
+  if (a == 0) {
+    std::cout &lt;&lt; "Cannot divide by zero.\n";
+    return 1;
+  }
+  std::cout &lt;&lt; "Result: " &lt;&lt; (100 / a);
+  return 0;
+}
+        </pre>
+      </li>
+      <li>output:
+        <ul class="shallow">
+          <li>Enter Number: 10</li>
+          <li>Result: 10</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <header>SCT Unit-04</header>
+  <div class="container">
+    <h2>7)Preventative Planning in C++</h2>
+    <ul>
+      <li>Preventative planning in C++ means it finds and prevents the problem before it occurs</li>
+      <li>Proper Design:
+        <ul class="nested">
+          <li>Design the system architecture before writing the code</li>
+          <li>Use pseudo-codes and flow charts to visualize</li>
+        </ul>
+      </li>
+      <li>High-Level Design:
+        <ul class="nested">
+          <li>Design the main features first and examine them step by step</li>
+        </ul>
+      </li>
+      <li>Low-Level Design:
+        <ul class="nested">
+          <li>After finishing the high-level Design, examine the detailed features like data structures, algorithms, functions, etc...</li>
+        </ul>
+      </li>
+      <li>Use Secure Libraries:
+        <ul class="nested">
+          <li>Before executing the code, ensure that the code is using secure libraries</li>
+          <li>If they are not using secure Libraries, add extra security to the code</li>
+        </ul>
+      </li>
+      <li>Test Cases:
+        <ul class="nested">
+          <li>Create test cases during the design stage</li>
+          <li>Each test case verifies a small part of a system</li>
+        </ul>
+      </li>
+      <li>Documentation:
+        <ul class="nested">
+          <li>Do Documentation and update your design regularly</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <header>SCT Unit-04</header>
+  <div class="container">
+    <h2>8)Data visibility in C++</h2>
+    <ul>
+      <li>Data visibility in C++ is the scope and accessibility of variables, classes and objects</li>
+      <li>Types of Data Visibility in C++:
+        <ol class="alpha">
+          <li>Public Visibility
+            <ul class="nested">
+              <li>A Data Member declared with public can be accessed from anywhere in the program</li>
+              <li>syntax:
+                <pre>
+class A {
+public:
+  int a;
+};
+                </pre>
+              </li>
+            </ul>
+          </li>
+          <li>Private Visibility
+            <ul class="nested">
+              <li>A Data Member declared with private can be accessed only within the class</li>
+              <li>syntax:
+                <pre>
+class A {
+private:
+  int a;
+};
+                </pre>
+              </li>
+            </ul>
+          </li>
+          <li>Protected Visibility
+            <ul class="nested">
+              <li>A Data Member declared with protected can be accessed within the class and its child class</li>
+              <li>syntax:
+                <pre>
+class A {
+protected:
+  int a;
+};
+                </pre>
+              </li>
+            </ul>
+          </li>
+        </ol>
+      </li>
+    </ul>
+  </div>
+
+  <header>SCT Unit-04</header>
+  <div class="container">
+    <h2>9)Object Slicing in C++</h2>
+    <ul>
+      <li>Object slicing in C++ occurs when a derived class object is assigned to a base class object</li>
+      <li>Syntax:
+        <pre>
+class A { ... };
+class B: public A { ... };
+void main() {
+  A obj1;
+  B obj2;
+  obj1 = obj2;
+}
+        </pre>
+      </li>
+      <li>Example:
+        <pre>
+#include &lt;iostream&gt;
+using namespace std;
+class A {
+public:
+  int a;
+  void display() { cout &lt;&lt; a; }
+};
+class B: public A {
+public:
+  int b;
+  void display() { cout &lt;&lt; b; }
+};
+int main() {
+  A obj1;
+  B obj2;
+  obj2.a = 10;
+  obj2.b = 20;
+  obj1 = obj2;
+  obj1.display();
+  return 0;
+}
+        </pre>
+      </li>
+      <li>Output:
+        <ul class="shallow">
+          <li>10</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <header>SCT Unit-04</header>
+  <div class="container">
+    <h2>10)Overriding virtual functions in C++</h2>
+    <ul>
+      <li>Overriding a virtual function allows you to define the function in the Derived class that is declared in the Base Class</li>
+      <li>Syntax:
+        <pre>
+class A {
+public:
+  virtual void show();
+};
+class B: public A {
+public:
+  void show() override { ... }
+};
+        </pre>
+      </li>
+      <li>Example:
+        <pre>
+#include &lt;iostream&gt;
+using namespace std;
+class A {
+public:
+  virtual void show() { cout &lt;&lt; "This is Base Class"; }
+};
+class B: public A {
+public:
+  void show() override { cout &lt;&lt; "This is Derived Class"; }
+};
+int main() {
+  A *ptr;
+  B obj;
+  ptr = &obj;
+  ptr->show();
+  return 0;
+}
+        </pre>
+      </li>
+      <li>output:
+        <ul class="shallow">
+          <li>This is Derived Class</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <header>SCT Unit-04</header>
+  <div class="container">
+    <h2>11)Constructor Overloading in C++</h2>
+    <ul>
+      <li>It allows classes to have more than one constructor with different parameter</li>
+      <li>Example:
+        <pre>
+#include &lt;iostream&gt;
+using namespace std;
+class A {
+  int a;
+public:
+  A() { a = 0; }
+  A(int b) { a = b; }
+  void display() { cout &lt;&lt; a; }
+};
+int main() {
+  A obj1;
+  A obj2(10);
+  obj1.display();
+  obj2.display();
+  return 0;
+}
+        </pre>
+      </li>
+      <li>output:
+        <ul class="shallow">
+          <li>0</li>
+          <li>10</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+<script>
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+
+  document.querySelectorAll("img").forEach(img => {
+    img.addEventListener("click", () => {
+      lightboxImg.src = img.src;          // set clicked image
+      lightbox.classList.add("active");   // show overlay
+    });
+  });
+
+  lightbox.addEventListener("click", () => {
+    lightbox.classList.remove("active");  // close on click anywhere
+  });
+</script>
+<script>
+  // Show message on each page load for 10 seconds
+  window.addEventListener("DOMContentLoaded", () => {
+    const tip = document.getElementById("image-tip");
+    tip.classList.add("show"); // show message
+
+    // Hide after 10 seconds
+    setTimeout(() => {
+      tip.classList.remove("show");
+    },5000);
+  });
+</script>
+</body>
+</html>
